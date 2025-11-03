@@ -1,0 +1,33 @@
+{
+  "name": "api_integrator",
+  "description": "API testing, monitoring, and integration tools",
+  "operations": [
+    {
+      "name": "api_tester",
+      "description": "Test APIs with request/response validation",
+      "parameters": {
+        "endpoint": "string",
+        "method": "string",
+        "headers": "object",
+        "body": "object"
+      }
+    },
+    {
+      "name": "webhook_manager",
+      "description": "Create and manage webhooks for services",
+      "parameters": {
+        "service": "string",
+        "events": "array",
+        "target_url": "string"
+      }
+    },
+    {
+      "name": "api_doc_generator",
+      "description": "Generate API documentation from code",
+      "parameters": {
+        "source_path": "string",
+        "format": "string"
+      }
+    }
+  ]
+}

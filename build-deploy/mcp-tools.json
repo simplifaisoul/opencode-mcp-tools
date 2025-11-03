@@ -1,0 +1,31 @@
+{
+  "name": "build_deploy",
+  "description": "Build, test, and deployment automation",
+  "operations": [
+    {
+      "name": "smart_build",
+      "description": "Build with error detection and auto-fix",
+      "parameters": {
+        "environment": "string",
+        "fix_errors": "boolean"
+      }
+    },
+    {
+      "name": "test_runner",
+      "description": "Run tests with intelligent failure analysis",
+      "parameters": {
+        "test_pattern": "string",
+        "coverage": "boolean"
+      }
+    },
+    {
+      "name": "deploy_manager",
+      "description": "Deploy to various platforms with rollback capability",
+      "parameters": {
+        "target": "string",
+        "environment": "string",
+        "rollback_on_failure": "boolean"
+      }
+    }
+  ]
+}

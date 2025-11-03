@@ -1,0 +1,32 @@
+{
+  "name": "file_system",
+  "description": "Advanced file operations with search and batch processing",
+  "operations": [
+    {
+      "name": "smart_search",
+      "description": "Search files by content, name, or pattern with AI-powered relevance",
+      "parameters": {
+        "query": "string",
+        "file_types": "array",
+        "context_lines": "number"
+      }
+    },
+    {
+      "name": "batch_edit",
+      "description": "Apply edits across multiple files simultaneously",
+      "parameters": {
+        "pattern": "string",
+        "replacement": "string",
+        "file_glob": "string"
+      }
+    },
+    {
+      "name": "code_analysis",
+      "description": "Analyze code structure, dependencies, and complexity",
+      "parameters": {
+        "target_path": "string",
+        "analysis_type": "string"
+      }
+    }
+  ]
+}

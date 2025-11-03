@@ -1,0 +1,37 @@
+{
+  "name": "Smart Code Review",
+  "description": "Automated code review with AI analysis",
+  "nodes": [
+    {
+      "name": "Code Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "code-review"
+      }
+    },
+    {
+      "name": "Parse Changes",
+      "type": "n8n-nodes-base.code",
+      "parameters": {
+        "jsCode": "// Parse git diff or file changes\nconst changes = $input.first().json;\nreturn { files: changes.files, repo: changes.repo };"
+      }
+    },
+    {
+      "name": "Analyze Code",
+      "type": "n8n-nodes-base.httpRequest",
+      "parameters": {
+        "method": "POST",
+        "url": "http://localhost:3000/api/analyze",
+        "body": "{{ $json }}"
+      }
+    },
+    {
+      "name": "Generate Report",
+      "type": "n8n-nodes-base.code",
+      "parameters": {
+        "jsCode": "// Generate review report\nconst analysis = $input.first().json;\nreturn {\n  summary: analysis.summary,\n  issues: analysis.issues,\n  suggestions: analysis.suggestions,\n  score: analysis.score\n};"
+      }
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "name": "monitoring_alerts",
+  "description": "Application monitoring and alerting system",
+  "operations": [
+    {
+      "name": "log_analyzer",
+      "description": "Analyze logs for errors and patterns",
+      "parameters": {
+        "log_source": "string",
+        "time_range": "string",
+        "pattern": "string"
+      }
+    },
+    {
+      "name": "performance_monitor",
+      "description": "Monitor application performance metrics",
+      "parameters": {
+        "metrics": "array",
+        "thresholds": "object"
+      }
+    },
+    {
+      "name": "alert_manager",
+      "description": "Create and manage alerts based on conditions",
+      "parameters": {
+        "condition": "string",
+        "channels": "array",
+        "severity": "string"
+      }
+    }
+  ]
+}

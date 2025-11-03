@@ -1,0 +1,32 @@
+{
+  "name": "data_processor",
+  "description": "Data transformation and analysis tools",
+  "operations": [
+    {
+      "name": "csv_processor",
+      "description": "Process and transform CSV/Excel files",
+      "parameters": {
+        "input_file": "string",
+        "operations": "array",
+        "output_format": "string"
+      }
+    },
+    {
+      "name": "json_transformer",
+      "description": "Transform JSON data with custom rules",
+      "parameters": {
+        "input": "object",
+        "transformation_rules": "array"
+      }
+    },
+    {
+      "name": "data_validator",
+      "description": "Validate data against schemas and rules",
+      "parameters": {
+        "data": "object",
+        "schema": "object",
+        "rules": "array"
+      }
+    }
+  ]
+}

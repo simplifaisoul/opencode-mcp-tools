@@ -1,0 +1,60 @@
+{
+  "name": "Auto Deploy Pipeline",
+  "description": "CI/CD pipeline with intelligent deployment",
+  "nodes": [
+    {
+      "name": "Git Push Trigger",
+      "type": "n8n-nodes-base.githubTrigger",
+      "parameters": {
+        "event": "push"
+      }
+    },
+    {
+      "name": "Run Tests",
+      "type": "n8n-nodes-base.executeCommand",
+      "parameters": {
+        "command": "npm test",
+        "timeout": 300000
+      }
+    },
+    {
+      "name": "Build Project",
+      "type": "n8n-nodes-base.executeCommand",
+      "parameters": {
+        "command": "npm run build"
+      }
+    },
+    {
+      "name": "Deploy Decision",
+      "type": "n8n-nodes-base.if",
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "leftValue": "={{ $json.tests_passed }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "equal"
+              }
+            }
+          ],
+          "combinator": "and"
+        }
+      }
+    },
+    {
+      "name": "Deploy to Production",
+      "type": "n8n-nodes-base.httpRequest",
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.vercel.com/v13/deployments"
+      }
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "name": "API Health Monitor",
+  "description": "Monitor API endpoints and alert on issues",
+  "nodes": [
+    {
+      "name": "Schedule Check",
+      "type": "n8n-nodes-base.cron",
+      "parameters": {
+        "cronExpression": "*/5 * * * *"
+      }
+    },
+    {
+      "name": "Test Endpoints",
+      "type": "n8n-nodes-base.httpRequest",
+      "parameters": {
+        "method": "GET",
+        "url": "https://api.example.com/health"
+      }
+    },
+    {
+      "name": "Check Response",
+      "type": "n8n-nodes-base.code",
+      "parameters": {
+        "jsCode": "const response = $input.first().json;\nconst isHealthy = response.status === 'ok' && $json.statusCode === 200;\nreturn { healthy: isHealthy, responseTime: $json.responseTime };"
+      }
+    },
+    {
+      "name": "Alert if Unhealthy",
+      "type": "n8n-nodes-base.if",
+      "parameters": {
+        "conditions": {
+          "leftValue": "={{ $json.healthy }}",
+          "rightValue": false,
+          "operator": "equal"
+        }
+      }
+    },
+    {
+      "name": "Send Alert",
+      "type": "n8n-nodes-base.slack",
+      "parameters": {
+        "text": "API Health Check Failed! Status: {{ $json.response.status }}"
+      }
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "name": "git_workflow",
+  "description": "Intelligent Git operations with context awareness",
+  "operations": [
+    {
+      "name": "smart_commit",
+      "description": "Generate meaningful commit messages based on changes",
+      "parameters": {
+        "auto_stage": "boolean",
+        "message_style": "string"
+      }
+    },
+    {
+      "name": "pr_creator",
+      "description": "Create pull requests with auto-generated descriptions",
+      "parameters": {
+        "base_branch": "string",
+        "include_diff": "boolean"
+      }
+    },
+    {
+      "name": "conflict_resolver",
+      "description": "Automatically resolve merge conflicts using AI",
+      "parameters": {
+        "strategy": "string",
+        "target_branch": "string"
+      }
+    }
+  ]
+}
